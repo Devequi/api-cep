@@ -9,7 +9,7 @@ from rest_framework.response import Response
 @api_view(['GET'])
 def buscar_cep(request, cep):
     """Consulta o ViaCEP e devolve somente os campos previstos pela API."""
-    cep_limpo = re.sub(r'\\D', '', cep)
+    cep_limpo = re.sub(r'\D', '', cep)
     if len(cep_limpo) != 8:
         return Response({'erro': 'CEP inválido. Informe exatamente 8 dígitos.'}, status=400)
 
